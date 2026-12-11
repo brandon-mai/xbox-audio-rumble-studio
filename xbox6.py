@@ -415,6 +415,129 @@ MODE_CARDS = [
     ("全频强劲", "游戏 · 影院", ORANGE),
 ]
 
+SUPPORTED_LANGUAGES = ("zh", "en")
+
+MODE_DISPLAY: dict[str, dict[str, tuple[str, str]]] = {
+    "智能自动": {
+        "zh": ("智能自动", "自动适配场景"),
+        "en": ("Smart Auto", "Auto-adapt scene"),
+    },
+    "人声清晰": {
+        "zh": ("人声清晰", "对白 · 播客"),
+        "en": ("Clear Voice", "Speech · Podcast"),
+    },
+    "低频沉浸": {
+        "zh": ("低频沉浸", "音乐 · 鼓点"),
+        "en": ("Deep Bass", "Music · Beats"),
+    },
+    "轻柔细腻": {
+        "zh": ("轻柔细腻", "ASMR · 助眠"),
+        "en": ("Soft & Fine", "ASMR · Sleep"),
+    },
+    "全频强劲": {
+        "zh": ("全频强劲", "游戏 · 影院"),
+        "en": ("Full Power", "Gaming · Cinema"),
+    },
+}
+
+DEVICE_STATUS_KEYS = {
+    "正在连接音频设备...": "dev_connecting",
+    "连接音频设备...": "dev_connecting",
+    "正在切换默认音频设备...": "dev_switching",
+    "未检测到播放设备，等待重连...": "dev_no_device",
+}
+
+TR: dict[str, dict[str, str]] = {
+    "lang_toggle_btn": {"zh": "EN", "en": "中文"},
+    "vis_label": {"zh": "动效", "en": "Motion"},
+    "power_label": {"zh": "震动", "en": "Rumble"},
+    "pad_checking": {"zh": "手柄 1 · 检测中", "en": "Pad 1 · Checking"},
+    "pad_connected": {"zh": "手柄 {n}", "en": "Pad {n}"},
+    "pad_disconnected": {"zh": "手柄 {n} · 未连接", "en": "Pad {n} · Offline"},
+    "dev_connecting": {"zh": "连接音频设备...", "en": "Connecting audio..."},
+    "dev_switching": {"zh": "正在切换默认音频设备...", "en": "Switching audio device..."},
+    "dev_no_device": {"zh": "未检测到播放设备，等待重连...", "en": "No audio device, waiting..."},
+    "feel_intensity": {"zh": "震动强度", "en": "Intensity"},
+    "feel_rhythm": {"zh": "节奏冲击", "en": "Rhythm Punch"},
+    "feel_texture": {"zh": "细节微颤", "en": "Fine Texture"},
+    "hotkey_hint": {"zh": "LB+RB 快捷开关", "en": "LB+RB Toggle"},
+    "hotkey_on": {"zh": "✓ 已按 LB+RB 开启", "en": "✓ LB+RB Enabled"},
+    "hotkey_off": {"zh": "⏸ 已按 LB+RB 关闭", "en": "⏸ LB+RB Disabled"},
+    "btn_advanced": {"zh": "高级设置", "en": "Advanced"},
+    "btn_calibrate": {"zh": "环境校准", "en": "Calibrate"},
+    "btn_calibrating": {"zh": "校准 {sec}s…", "en": "Cal {sec}s…"},
+    "btn_test": {"zh": "测试震动", "en": "Test"},
+    "btn_testing": {"zh": "测试中…", "en": "Testing…"},
+    "btn_reset": {"zh": "恢复默认", "en": "Reset"},
+    "adv_title": {"zh": "高级调音与运行日志", "en": "Advanced Tuning & Logs"},
+    "adv_manual_hdr": {"zh": "手动模式选项", "en": "Manual Mode Options"},
+    "adv_chk_dual": {"zh": "双马达分工（左低频 / 右人声）", "en": "Dual-Motor Split (L: Bass / R: Voice)"},
+    "adv_chk_vocal": {"zh": "仅聚焦人声频段", "en": "Focus Vocal Band Only"},
+    "adv_chk_adapt": {"zh": "自适应底噪门限", "en": "Adaptive Noise Gate"},
+    "adv_curve_hdr": {"zh": "响应曲线与频段划分", "en": "Response Curve & Frequency Bands"},
+    "adv_reset_btn": {"zh": "恢复默认参数", "en": "Reset Params"},
+    "adv_log_hdr": {"zh": "运行日志", "en": "Runtime Logs"},
+    "adv_auto_hint": {"zh": "当前为「智能自动」，已自动托管场景曲线", "en": "Smart Auto active — scene curve managed automatically"},
+    "adv_mode_hint": {"zh": "当前模式：{mode}（修改自动保存）", "en": "Mode: {mode} (auto-saved)"},
+    "p_threshold": {"zh": "触发门限", "en": "Trigger Threshold"},
+    "p_map_max": {"zh": "映射上限", "en": "Map Ceiling"},
+    "p_attack": {"zh": "启动速度", "en": "Attack Rate"},
+    "p_release": {"zh": "释放速度", "en": "Release Rate"},
+    "p_gamma": {"zh": "曲线伽马", "en": "Curve Gamma"},
+    "p_deadzone": {"zh": "马达死区", "en": "Motor Deadzone"},
+    "p_bass_high": {"zh": "低频上限", "en": "Bass High"},
+    "p_vocal_low": {"zh": "人声下限", "en": "Vocal Low"},
+    "p_vocal_high": {"zh": "人声上限", "en": "Vocal High"},
+    "log_ready": {"zh": "就绪: 按手柄 LB + RB 两个键可随时开启或关闭震动。", "en": "Ready: Press LB + RB on controller anytime to toggle rumble."},
+    "log_lang_switched": {"zh": "界面语言已切换为简体中文。", "en": "UI language switched to English."},
+    "log_load_err": {"zh": "读取配置文件失败，已使用默认设置: {exc}", "en": "Failed to load settings, using defaults: {exc}"},
+    "log_save_err": {"zh": "保存配置失败: {exc}", "en": "Failed to save settings: {exc}"},
+    "log_rumble_on": {"zh": "震动输出已开启。", "en": "Rumble output enabled."},
+    "log_rumble_off": {"zh": "震动输出已关闭。", "en": "Rumble output disabled."},
+    "log_vis_on": {"zh": "实时丝滑律动画面已开启。", "en": "Live visualizer enabled."},
+    "log_vis_off": {"zh": "实时丝滑律动画面已关闭。", "en": "Live visualizer disabled."},
+    "log_pad_slot": {"zh": "已切换到手柄 {n} 号槽位。", "en": "Switched to controller slot {n}."},
+    "log_audio_refresh": {"zh": "正在重新刷新默认音频输出设备...", "en": "Refreshing default audio output device..."},
+    "log_mode_auto": {"zh": "已切换至「智能自动」（自动识别 音乐 / 人声 / ASMR / 游戏影院）。", "en": "Switched to Smart Auto (auto-detects Music / Voice / ASMR / Gaming)."},
+    "log_mode_other": {"zh": "已切换至「{mode}」（已加载该模式专属保存参数）。", "en": "Switched to {mode} (loaded saved profile)."},
+    "log_reset_feel": {"zh": "「{mode}」已恢复为原始默认参数。", "en": "{mode} restored to factory defaults."},
+    "log_reset_adv": {"zh": "「{mode}」高级调音参数已恢复默认。", "en": "{mode} advanced parameters restored to defaults."},
+    "log_test_no_pad": {"zh": "测试未执行: 手柄 {n} 当前未连接。", "en": "Test skipped: Controller {n} is not connected."},
+    "log_test_start": {"zh": "开始测试震动（左低频 → 右高频 → 双马达齐震）...", "en": "Testing rumble (Left bass → Right high → Both motors)..."},
+    "log_test_done": {"zh": "测试震动完成。", "en": "Rumble test complete."},
+    "log_hud_enter": {"zh": "已进入透明悬浮律动模式（可自由拖动圆环，再次双击恢复主界面）。", "en": "Entered floating transparent HUD mode (drag rings freely, double-click to restore)."},
+    "log_hud_exit": {"zh": "已退出悬浮模式并恢复主界面。", "en": "Exited HUD mode and restored main window."},
+    "log_hotkey_on": {"zh": "手柄 LB + RB 快捷键: 震动已开启", "en": "Controller LB + RB shortcut: Rumble enabled"},
+    "log_hotkey_off": {"zh": "手柄 LB + RB 快捷键: 震动已关闭", "en": "Controller LB + RB shortcut: Rumble disabled"},
+    "log_loopback_matched": {"zh": "已匹配默认输出回环: {name}", "en": "Matched default loopback output: {name}"},
+    "log_default_render": {"zh": "默认播放设备: {name}", "en": "Default playback device: {name}"},
+    "log_wasapi_err": {"zh": "查询默认 WASAPI 设备失败: {exc}", "en": "Failed to query default WASAPI device: {exc}"},
+    "log_audio_switch": {"zh": "检测到默认播放设备切换或蓝牙重连，正在刷新音频回环...", "en": "Default playback device change or Bluetooth reconnect detected, refreshing loopback..."},
+    "log_no_loopback": {"zh": "未找到可用的系统回环音频设备", "en": "No available system loopback audio device found"},
+    "log_audio_ready": {"zh": "音频监听就绪: {name} ({rate} Hz)", "en": "Audio monitor ready: {name} ({rate} Hz)"},
+    "log_audio_wait": {"zh": "等待系统音频设备就绪: {exc}", "en": "Waiting for system audio device: {exc}"},
+    "log_cal_start": {"zh": "环境校准开始: 正在采样 3 秒环境底噪...", "en": "Calibration started: sampling 3s ambient noise floor..."},
+    "log_cal_done": {"zh": "环境校准完成: 触发门限已设为 {val}", "en": "Calibration complete: trigger threshold set to {val}"},
+    "log_audio_err": {"zh": "音频引擎异常: {exc}", "en": "Audio engine error: {exc}"},
+}
+
+
+def tr(key: str, lang: str = "zh", **kwargs) -> str:
+    entry = TR.get(key)
+    if not entry:
+        return key
+    lang_key = lang if lang in SUPPORTED_LANGUAGES else "zh"
+    text = entry.get(lang_key) or entry.get("zh") or key
+    return text.format(**kwargs) if kwargs else text
+
+
+def mode_label(mode_key: str, lang: str = "zh") -> str:
+    entry = MODE_DISPLAY.get(mode_key)
+    if not entry:
+        return mode_key
+    lang_key = lang if lang in SUPPORTED_LANGUAGES else "zh"
+    return entry.get(lang_key, entry["zh"])[0]
+
 FEEL_KEYS = ("intensity", "rhythm_punch", "texture_amount")
 
 ADVANCED_KEYS = (
@@ -458,6 +581,7 @@ PERSISTED_KEYS = (
     "vocal_high",
     "bass_high",
     "visualizer_enabled",
+    "language",
 )
 
 SETTING_BOUNDS = {
@@ -483,6 +607,8 @@ def sanitize_settings(raw: dict) -> dict:
     cleaned = {}
     if "selected_mode" in raw and raw["selected_mode"] in MODE_NAMES:
         cleaned["selected_mode"] = str(raw["selected_mode"])
+    if "language" in raw and raw["language"] in SUPPORTED_LANGUAGES:
+        cleaned["language"] = str(raw["language"])
     for key in ("enabled", "visualizer_enabled", "auto_profile", "dual_motor_mode", "vocal_only_mode", "adaptive_threshold"):
         if key in raw and isinstance(raw[key], (bool, int)):
             cleaned[key] = bool(raw[key])
@@ -527,6 +653,7 @@ class SharedVibrationParams:
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
     enabled: bool = True
     visualizer_enabled: bool = True
+    language: str = "zh"
     controller_index: int = 0
     selected_mode: str = "智能自动"
     auto_profile: bool = True
@@ -774,7 +901,8 @@ def controller_io_thread(
                                     shared.override_until = 0.0
                                     shared.audio_left = 0.0
                                     shared.audio_right = 0.0
-                            log_queue.put(f"手柄 LB + RB 快捷键: 震动已{'开启' if new_enabled else '关闭'}")
+                                lang_now = shared.language
+                            log_queue.put(tr("log_hotkey_on" if new_enabled else "log_hotkey_off", lang_now))
                     elif (buttons & LB_RB_COMBO_MASK) == 0:
                         # 两个肩键全部松开后复位，防止弹跳或单键长按误触
                         combo_latched = False
@@ -827,12 +955,12 @@ def controller_io_thread(
                 pass
 
 
-def find_loopback_device(audio: pyaudio.PyAudio, log_queue: queue.Queue, log_info: bool = True):
+def find_loopback_device(audio: pyaudio.PyAudio, log_queue: queue.Queue, log_info: bool = True, lang: str = "zh"):
     try:
         dev = audio.get_default_wasapi_loopback()
         if dev is not None:
             if log_info:
-                log_queue.put(f"已匹配默认输出回环: {dev['name']}")
+                log_queue.put(tr("log_loopback_matched", lang, name=dev["name"]))
             return dev
     except Exception:
         pass
@@ -848,13 +976,13 @@ def find_loopback_device(audio: pyaudio.PyAudio, log_queue: queue.Queue, log_inf
         default_idx = wasapi_info["defaultOutputDevice"]
         default_out = audio.get_device_info_by_index(default_idx)
         if log_info:
-            log_queue.put(f"默认播放设备: {default_out['name']}")
+            log_queue.put(tr("log_default_render", lang, name=default_out["name"]))
         for dev in loopbacks:
             if default_out["name"] in dev["name"]:
                 return dev
     except Exception as exc:
         if log_info:
-            log_queue.put(f"查询默认 WASAPI 设备失败: {exc}")
+            log_queue.put(tr("log_wasapi_err", lang, exc=exc))
 
     if loopbacks:
         return loopbacks[0]
@@ -1068,7 +1196,7 @@ def audio_vibration_thread(
                 next_default_check_at = now + 1.2
                 live_ep = get_default_render_endpoint_id()
                 if live_ep != current_endpoint_id:
-                    log_queue.put("检测到默认播放设备切换或蓝牙重连，正在刷新音频回环...")
+                    log_queue.put(tr("log_audio_switch", shared.language))
                     safe_close_stream(stream)
                     stream = None
                     current_endpoint_id = None
@@ -1090,9 +1218,9 @@ def audio_vibration_thread(
                 audio = pyaudio.PyAudio()
                 try:
                     live_ep = get_default_render_endpoint_id()
-                    dev = find_loopback_device(audio, log_queue, log_info=True)
+                    dev = find_loopback_device(audio, log_queue, log_info=True, lang=shared.language)
                     if dev is None:
-                        raise RuntimeError("未找到可用的系统回环音频设备")
+                        raise RuntimeError(tr("log_no_loopback", shared.language))
                     channels = max(1, int(dev["maxInputChannels"]))
                     rate = int(dev["defaultSampleRate"])
                     current_device_name = dev["name"]
@@ -1116,13 +1244,13 @@ def audio_vibration_thread(
                     with shared.lock:
                         shared.stats.device_name = current_device_name
                         shared.stats.effective_threshold = shared.vibration_threshold
-                    log_queue.put(f"音频监听就绪: {current_device_name} ({rate} Hz)")
+                    log_queue.put(tr("log_audio_ready", shared.language, name=current_device_name, rate=rate))
                 except Exception as exc:
                     stream = None
                     current_endpoint_id = None
                     next_connect_at = now + 1.0
                     if now - last_err_log_at > 4.0:
-                        log_queue.put(f"等待系统音频设备就绪: {exc}")
+                        log_queue.put(tr("log_audio_wait", shared.language, exc=exc))
                         last_err_log_at = now
                     with shared.lock:
                         shared.stats.device_name = "未检测到播放设备，等待重连..."
@@ -1135,7 +1263,7 @@ def audio_vibration_thread(
             if snap["auto_calibrating"] and calibration_until == 0.0:
                 calibration_until = now + 3.0
                 noise_floor = 0.0
-                log_queue.put("环境校准开始: 正在采样 3 秒环境底噪...")
+                log_queue.put(tr("log_cal_start", shared.language))
 
             try:
                 raw = audio_queue.get(timeout=0.04)
@@ -1152,7 +1280,7 @@ def audio_vibration_thread(
                             shared.stats.calibrating_left = 0.0
                             shared.stats.effective_threshold = calibrated
                         calibration_until = 0.0
-                        log_queue.put(f"环境校准完成: 触发门限已设为 {calibrated:.0f}")
+                        log_queue.put(tr("log_cal_done", shared.language, val=f"{calibrated:.0f}"))
                     else:
                         with shared.lock:
                             shared.stats.calibrating_left = left_sec
@@ -1373,7 +1501,7 @@ def audio_vibration_thread(
                         shared.auto_calibrating = False
                         shared.stats.calibrating_left = 0.0
                     calibration_until = 0.0
-                    log_queue.put(f"环境校准完成: 触发门限已设为 {calibrated:.0f}")
+                    log_queue.put(tr("log_cal_done", shared.language, val=f"{calibrated:.0f}"))
             else:
                 calibration_until = 0.0
                 if raw_total_rms < 16.0:
@@ -1744,7 +1872,7 @@ def audio_vibration_thread(
                 if snap["auto_calibrating"]:
                     shared.stats.calibrating_left = max(0.0, calibration_until - now)
     except Exception as exc:
-        log_queue.put(f"音频引擎异常: {exc}")
+        log_queue.put(tr("log_audio_err", shared.language, exc=exc))
     finally:
         with shared.lock:
             shared.audio_left = 0.0
@@ -3949,6 +4077,11 @@ class ModeSelector(tk.Frame):
             target = 1.0 if (name != "智能自动" and name == linked_name) else 0.0
             card.step_link_glow(target)
 
+    def apply_language(self, lang: str):
+        for name, card in self._cards.items():
+            title, sub = MODE_DISPLAY.get(name, {}).get(lang, (name, ""))
+            card.set_texts(title, sub)
+
     def _sync(self):
         for name, card in self._cards.items():
             card.set_active(name == self._selected)
@@ -3980,6 +4113,12 @@ class _ModeOption(tk.Canvas):
     def set_active(self, active: bool):
         if self.active != active:
             self.active = active
+            self._redraw()
+
+    def set_texts(self, title: str, subtitle: str):
+        if self.title != title or self.subtitle != subtitle:
+            self.title = title
+            self.subtitle = subtitle
             self._redraw()
 
     def step_link_glow(self, target: float):
@@ -4057,7 +4196,8 @@ class ModernSlider(tk.Frame):
 
         top = tk.Frame(self, bg=bg)
         top.pack(fill="x")
-        tk.Label(top, text=label, bg=bg, fg=TEXT_MAIN, font=F_BODY_B).pack(side="left")
+        self.title_label = tk.Label(top, text=label, bg=bg, fg=TEXT_MAIN, font=F_BODY_B)
+        self.title_label.pack(side="left")
         if hint:
             tk.Label(top, text=hint, bg=bg, fg=TEXT_MUTED, font=F_TINY).pack(side="left", padx=(S(8), 0))
         self.val_label = tk.Label(top, text=self.display_fn(self.value), bg=bg, fg=TEXT_MAIN, font=F_NUM_MD)
@@ -4079,6 +4219,9 @@ class ModernSlider(tk.Frame):
         self.track.bind("<B1-Motion>", self._on_drag)
         self.track.bind("<ButtonRelease-1>", self._on_release)
         self.track.bind("<MouseWheel>", self._on_wheel)
+
+    def set_label(self, label: str):
+        self.title_label.config(text=label)
 
     def _set_hover(self, hover: bool):
         self._hover = hover
@@ -4329,7 +4472,8 @@ class AdvancedDialog(tk.Toplevel):
         super().__init__(app.master)
         self.app = app
         self.withdraw()
-        self.title("高级调音与运行日志")
+        lang = app._lang()
+        self.title(tr("adv_title", lang))
         self.configure(bg=BG_WINDOW)
         self.transient(app.master)
 
@@ -4344,7 +4488,8 @@ class AdvancedDialog(tk.Toplevel):
 
         hdr = tk.Frame(sw_body, bg=BG_CARD)
         hdr.pack(fill="x", pady=(0, S(8)))
-        tk.Label(hdr, text="手动模式选项", bg=BG_CARD, fg=TEXT_MAIN, font=F_H2).pack(side="left")
+        self._hdr_manual_lbl = tk.Label(hdr, text=tr("adv_manual_hdr", lang), bg=BG_CARD, fg=TEXT_MAIN, font=F_H2)
+        self._hdr_manual_lbl.pack(side="left")
         self.auto_hint = tk.Label(hdr, text="", bg=BG_CARD, fg=AMBER, font=F_TINY)
         self.auto_hint.pack(side="right")
 
@@ -4352,7 +4497,7 @@ class AdvancedDialog(tk.Toplevel):
         chk_row.pack(fill="x")
         self.chk_dual = tk.Checkbutton(
             chk_row,
-            text="双马达分工（左低频 / 右人声）",
+            text=tr("adv_chk_dual", lang),
             variable=app.dual_var,
             command=app.on_advanced_toggle,
             bg=BG_CARD,
@@ -4366,7 +4511,7 @@ class AdvancedDialog(tk.Toplevel):
 
         self.chk_vocal = tk.Checkbutton(
             chk_row,
-            text="仅聚焦人声频段",
+            text=tr("adv_chk_vocal", lang),
             variable=app.vocal_var,
             command=app.on_advanced_toggle,
             bg=BG_CARD,
@@ -4380,7 +4525,7 @@ class AdvancedDialog(tk.Toplevel):
 
         self.chk_adapt = tk.Checkbutton(
             chk_row,
-            text="自适应底噪门限",
+            text=tr("adv_chk_adapt", lang),
             variable=app.adapt_var,
             command=app.on_advanced_toggle,
             bg=BG_CARD,
@@ -4399,28 +4544,31 @@ class AdvancedDialog(tk.Toplevel):
 
         p_hdr = tk.Frame(p_body, bg=BG_CARD)
         p_hdr.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, S(6)))
-        tk.Label(p_hdr, text="响应曲线与频段划分", bg=BG_CARD, fg=TEXT_MAIN, font=F_H2).pack(side="left")
-        ActionButton(p_hdr, "恢复默认参数", app.reset_advanced_params, width=106, height=26).pack(side="right")
+        self._hdr_curve_lbl = tk.Label(p_hdr, text=tr("adv_curve_hdr", lang), bg=BG_CARD, fg=TEXT_MAIN, font=F_H2)
+        self._hdr_curve_lbl.pack(side="left")
+        self._reset_adv_btn = ActionButton(p_hdr, tr("adv_reset_btn", lang), app.reset_advanced_params, width=106, height=26)
+        self._reset_adv_btn.pack(side="right")
 
         specs = [
-            ("触发门限", "vibration_threshold", 40.0, 3000.0, lambda v: f"{int(round(v))}", True),
-            ("映射上限", "map_in_max", 1000.0, 10000.0, lambda v: f"{int(round(v))}", True),
-            ("启动速度", "attack_rate", 0.05, 0.95, lambda v: f"{v:.2f}", False),
-            ("释放速度", "release_rate", 0.02, 0.65, lambda v: f"{v:.2f}", False),
-            ("曲线伽马", "gamma_correction", 0.50, 2.40, lambda v: f"{v:.2f}", False),
-            ("马达死区", "dead_zone", 0.0, 0.15, lambda v: f"{int(round(v * 100))}%", False),
-            ("低频上限", "bass_high", 80.0, 1200.0, lambda v: f"{int(round(v))} Hz", True),
-            ("人声下限", "vocal_low", 150.0, 2000.0, lambda v: f"{int(round(v))} Hz", True),
-            ("人声上限", "vocal_high", 1500.0, 8500.0, lambda v: f"{int(round(v))} Hz", True),
+            ("p_threshold", "vibration_threshold", 40.0, 3000.0, lambda v: f"{int(round(v))}", True),
+            ("p_map_max", "map_in_max", 1000.0, 10000.0, lambda v: f"{int(round(v))}", True),
+            ("p_attack", "attack_rate", 0.05, 0.95, lambda v: f"{v:.2f}", False),
+            ("p_release", "release_rate", 0.02, 0.65, lambda v: f"{v:.2f}", False),
+            ("p_gamma", "gamma_correction", 0.50, 2.40, lambda v: f"{v:.2f}", False),
+            ("p_deadzone", "dead_zone", 0.0, 0.15, lambda v: f"{int(round(v * 100))}%", False),
+            ("p_bass_high", "bass_high", 80.0, 1200.0, lambda v: f"{int(round(v))} Hz", True),
+            ("p_vocal_low", "vocal_low", 150.0, 2000.0, lambda v: f"{int(round(v))} Hz", True),
+            ("p_vocal_high", "vocal_high", 1500.0, 8500.0, lambda v: f"{int(round(v))} Hz", True),
         ]
         self.sliders = {}
+        self._slider_label_keys = {}
         snap = app.shared.snapshot()
-        for idx, (label, attr, lo, hi, fmt_fn, is_int) in enumerate(specs):
+        for idx, (label_key, attr, lo, hi, fmt_fn, is_int) in enumerate(specs):
             r = 1 + idx // 2
             c = idx % 2
             s = ModernSlider(
                 p_body,
-                label,
+                tr(label_key, lang),
                 "",
                 lo,
                 hi,
@@ -4431,11 +4579,13 @@ class AdvancedDialog(tk.Toplevel):
             )
             s.grid(row=r, column=c, sticky="ew", padx=(0, S(10)) if c == 0 else (S(10), 0), pady=S(2))
             self.sliders[attr] = s
+            self._slider_label_keys[attr] = label_key
 
         log_card = CardFrame(wrap, pad_x=14, pad_y=12)
         log_card.grid(row=2, column=0, sticky="nsew")
         l_body = log_card.inner
-        tk.Label(l_body, text="运行日志", bg=BG_CARD, fg=TEXT_MAIN, font=F_H2).pack(anchor="w", pady=(0, S(6)))
+        self._hdr_log_lbl = tk.Label(l_body, text=tr("adv_log_hdr", lang), bg=BG_CARD, fg=TEXT_MAIN, font=F_H2)
+        self._hdr_log_lbl.pack(anchor="w", pady=(0, S(6)))
         self.log_box = tk.Text(
             l_body,
             height=7,
@@ -4468,12 +4618,26 @@ class AdvancedDialog(tk.Toplevel):
         apply_dark_titlebar(self)
 
     def sync_from_snapshot(self, snap: dict):
+        lang = self.app._lang()
         for attr, slider in self.sliders.items():
             slider.set_value(float(snap[attr]))
         if snap["auto_profile"]:
-            self.auto_hint.config(text="当前为「智能自动」，已自动托管场景曲线")
+            self.auto_hint.config(text=tr("adv_auto_hint", lang))
         else:
-            self.auto_hint.config(text=f"当前模式：{snap['selected_mode']}（修改自动保存）")
+            self.auto_hint.config(text=tr("adv_mode_hint", lang, mode=mode_label(snap["selected_mode"], lang)))
+
+    def apply_language(self, lang: str):
+        self.title(tr("adv_title", lang))
+        self._hdr_manual_lbl.config(text=tr("adv_manual_hdr", lang))
+        self.chk_dual.config(text=tr("adv_chk_dual", lang))
+        self.chk_vocal.config(text=tr("adv_chk_vocal", lang))
+        self.chk_adapt.config(text=tr("adv_chk_adapt", lang))
+        self._hdr_curve_lbl.config(text=tr("adv_curve_hdr", lang))
+        self._reset_adv_btn.configure_btn(tr("adv_reset_btn", lang))
+        self._hdr_log_lbl.config(text=tr("adv_log_hdr", lang))
+        for attr, label_key in self._slider_label_keys.items():
+            self.sliders[attr].set_label(tr(label_key, lang))
+        self.sync_from_snapshot(self.app.shared.snapshot())
 
     def refresh_logs(self, history: list[str]):
         self.log_box.configure(state="normal")
@@ -4529,11 +4693,15 @@ class VibrationApp:
 
         self.load_settings()
         self._build_ui()
+        self.apply_language()
         self.sync_ui_from_shared()
         self._bind_shortcuts()
         self.start_threads()
-        self.log_queue.put("就绪: 按手柄 LB + RB 两个键可随时开启或关闭震动。")
+        self.log_queue.put(tr("log_ready", self._lang()))
         self.update_gui()
+
+    def _lang(self) -> str:
+        return self.shared.language if self.shared.language in SUPPORTED_LANGUAGES else "zh"
 
     def trigger_launch_burst(self, duration: float = 0.45):
         now = time.monotonic()
@@ -4566,8 +4734,12 @@ class VibrationApp:
             raw = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
             cleaned_top = sanitize_settings(raw)
 
-            # 1. 先恢复全局硬件开关与手柄槽位
-            global_cfg = {k: cleaned_top[k] for k in ("enabled", "visualizer_enabled", "controller_index") if k in cleaned_top}
+            # 1. 先恢复全局硬件开关、语言与手柄槽位
+            global_cfg = {
+                k: cleaned_top[k]
+                for k in ("enabled", "visualizer_enabled", "controller_index", "language")
+                if k in cleaned_top
+            }
             self.shared.apply(global_cfg)
 
             # 2. 确定上次选中的模式
@@ -4602,7 +4774,7 @@ class VibrationApp:
             active_cfg["selected_mode"] = sel_mode
             self.shared.apply(active_cfg)
         except Exception as exc:
-            self.log_queue.put(f"读取配置文件失败，已使用默认设置: {exc}")
+            self.log_queue.put(tr("log_load_err", self._lang(), exc=exc))
 
     def save_settings(self):
         self._capture_active_profile()
@@ -4620,7 +4792,7 @@ class VibrationApp:
         try:
             CONFIG_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception as exc:
-            self.log_queue.put(f"保存配置失败: {exc}")
+            self.log_queue.put(tr("log_save_err", self._lang(), exc=exc))
 
     def schedule_save(self, delay_ms: int = 320):
         if self.closing:
@@ -4650,23 +4822,31 @@ class VibrationApp:
         hero = hero_card.inner
         hero.columnconfigure(0, weight=1)
 
+        lang = self._lang()
         badges = tk.Frame(hero, bg=BG_CARD)
         badges.grid(row=0, column=0, sticky="w")
-        self.pad_pill = StatusPill(badges, "手柄 1 · 检测中", TEXT_MUTED, command=self.cycle_controller)
+        self.pad_pill = StatusPill(badges, tr("pad_checking", lang), TEXT_MUTED, command=self.cycle_controller)
         self.pad_pill.pack(side="left", padx=(0, S(8)))
-        self.audio_pill = StatusPill(badges, "连接音频设备...", CYAN_HI, command=self.request_audio_reconnect)
+        self.audio_pill = StatusPill(badges, tr("dev_connecting", lang), CYAN_HI, command=self.request_audio_reconnect)
         self.audio_pill.pack(side="left")
 
         right_ctrl = tk.Frame(hero, bg=BG_CARD)
         right_ctrl.grid(row=0, column=1, sticky="e")
 
-        tk.Label(right_ctrl, text="动效", bg=BG_CARD, fg=TEXT_SUB, font=F_SMALL).pack(side="left", padx=(0, S(6)))
+        self.lang_btn = ActionButton(right_ctrl, tr("lang_toggle_btn", lang), self.toggle_language, width=42, height=24)
+        self.lang_btn.pack(side="left")
+
+        tk.Frame(right_ctrl, width=1, height=S(15), bg="#242e47").pack(side="left", padx=S(11))
+
+        self.vis_label = tk.Label(right_ctrl, text=tr("vis_label", lang), bg=BG_CARD, fg=TEXT_SUB, font=F_SMALL)
+        self.vis_label.pack(side="left", padx=(0, S(6)))
         self.vis_switch = AppleSwitch(right_ctrl, command=self.toggle_visualizer, accent_hex=CYAN, bg_hex=BG_CARD)
         self.vis_switch.pack(side="left")
 
         tk.Frame(right_ctrl, width=1, height=S(15), bg="#242e47").pack(side="left", padx=S(13))
 
-        tk.Label(right_ctrl, text="震动", bg=BG_CARD, fg=TEXT_SUB, font=F_SMALL).pack(side="left", padx=(0, S(6)))
+        self.power_label = tk.Label(right_ctrl, text=tr("power_label", lang), bg=BG_CARD, fg=TEXT_SUB, font=F_SMALL)
+        self.power_label.pack(side="left", padx=(0, S(6)))
         self.power_btn = AppleSwitch(right_ctrl, command=self.toggle_enabled, accent_hex=GREEN, bg_hex=BG_CARD)
         self.power_btn.pack(side="left")
 
@@ -4701,10 +4881,15 @@ class VibrationApp:
         f_body = feel_card.inner
 
         self.feel_sliders = {}
+        self._feel_label_keys = {
+            "intensity": "feel_intensity",
+            "rhythm_punch": "feel_rhythm",
+            "texture_amount": "feel_texture",
+        }
         feel_specs = [
-            ("震动强度", "", "intensity", 0.10, 1.0, GREEN_HI),
-            ("节奏冲击", "", "rhythm_punch", 0.0, 1.0, AMBER),
-            ("细节微颤", "", "texture_amount", 0.0, 1.0, PURPLE_HI),
+            (tr("feel_intensity", lang), "", "intensity", 0.10, 1.0, GREEN_HI),
+            (tr("feel_rhythm", lang), "", "rhythm_punch", 0.0, 1.0, AMBER),
+            (tr("feel_texture", lang), "", "texture_amount", 0.0, 1.0, PURPLE_HI),
         ]
         for idx, (label, hint, attr, lo, hi, color) in enumerate(feel_specs):
             slider = ModernSlider(
@@ -4728,19 +4913,21 @@ class VibrationApp:
         self.slot_selector.pack(side="left")
         self.hotkey_hint = tk.Label(
             footer,
-            text="LB+RB 快捷开关",
+            text=tr("hotkey_hint", lang),
             bg=BG_WINDOW,
             fg=TEXT_MUTED,
             font=F_TINY,
         )
         self.hotkey_hint.pack(side="left", padx=(S(10), 0))
 
-        ActionButton(footer, "高级设置", self.open_advanced_dialog, width=84, height=28).pack(side="right")
-        self.cal_btn = ActionButton(footer, "环境校准", self.start_calibration, width=84, height=28, primary=True)
+        self.adv_btn = ActionButton(footer, tr("btn_advanced", lang), self.open_advanced_dialog, width=84, height=28)
+        self.adv_btn.pack(side="right")
+        self.cal_btn = ActionButton(footer, tr("btn_calibrate", lang), self.start_calibration, width=84, height=28, primary=True)
         self.cal_btn.pack(side="right", padx=(0, S(7)))
-        self.test_btn = ActionButton(footer, "测试震动", self.run_test_vibration, width=84, height=28)
+        self.test_btn = ActionButton(footer, tr("btn_test", lang), self.run_test_vibration, width=84, height=28)
         self.test_btn.pack(side="right", padx=(0, S(7)))
-        ActionButton(footer, "恢复默认", self.reset_feel, width=80, height=28).pack(side="right", padx=(0, S(7)))
+        self.reset_btn = ActionButton(footer, tr("btn_reset", lang), self.reset_feel, width=80, height=28)
+        self.reset_btn.pack(side="right", padx=(0, S(7)))
 
         self._cards = [hero_card, pulse_card, mode_card, feel_card]
 
@@ -4812,8 +4999,30 @@ class VibrationApp:
             self.trigger_launch_burst(0.42)
         else:
             self.vis_wake_event.set()
-        self.log_queue.put(f"震动输出已{'开启' if new_state else '关闭'}。")
+        self.log_queue.put(tr("log_rumble_on" if new_state else "log_rumble_off", self._lang()))
         self.schedule_save()
+
+    def toggle_language(self):
+        with self.shared.lock:
+            new_lang = "en" if self.shared.language == "zh" else "zh"
+            self.shared.language = new_lang
+        self.apply_language()
+        self.log_queue.put(tr("log_lang_switched", new_lang))
+        self.schedule_save()
+
+    def apply_language(self):
+        lang = self._lang()
+        self.lang_btn.configure_btn(tr("lang_toggle_btn", lang))
+        self.vis_label.config(text=tr("vis_label", lang))
+        self.power_label.config(text=tr("power_label", lang))
+        self.mode_selector.apply_language(lang)
+        for attr, slider in self.feel_sliders.items():
+            slider.set_label(tr(self._feel_label_keys[attr], lang))
+        self.reset_btn.configure_btn(tr("btn_reset", lang))
+        self.adv_btn.configure_btn(tr("btn_advanced", lang))
+        self._last_hotkey_hint_state = None
+        if self.adv_dialog and self.adv_dialog.winfo_exists():
+            self.adv_dialog.apply_language(lang)
 
     def toggle_visualizer(self):
         with self.shared.lock:
@@ -4826,7 +5035,7 @@ class VibrationApp:
             self.trigger_launch_burst(0.38)
         else:
             self.vis_wake_event.set()
-        self.log_queue.put(f"实时丝滑律动画面已{'开启' if new_vis else '关闭'}。")
+        self.log_queue.put(tr("log_vis_on" if new_vis else "log_vis_off", self._lang()))
         self.schedule_save()
 
     def cycle_controller(self):
@@ -4841,13 +5050,13 @@ class VibrationApp:
             self.shared.override_until = 0.0
         self.slot_selector.set_index(idx)
         if old != idx:
-            self.log_queue.put(f"已切换到手柄 {idx + 1} 号槽位。")
+            self.log_queue.put(tr("log_pad_slot", self._lang(), n=idx + 1))
         self.schedule_save()
 
     def request_audio_reconnect(self):
         with self.shared.lock:
             self.shared.reconnect_requested = True
-        self.log_queue.put("正在重新刷新默认音频输出设备...")
+        self.log_queue.put(tr("log_audio_refresh", self._lang()))
 
     def on_mode_selected(self, mode_name: str):
         if mode_name not in MODE_NAMES:
@@ -4859,10 +5068,11 @@ class VibrationApp:
         saved_cfg["selected_mode"] = mode_name
         self.shared.apply(saved_cfg)
         self.sync_ui_from_shared()
+        lang = self._lang()
         if mode_name == "智能自动":
-            self.log_queue.put("已切换至「智能自动」（自动识别 音乐 / 人声 / ASMR / 游戏影院）。")
+            self.log_queue.put(tr("log_mode_auto", lang))
         else:
-            self.log_queue.put(f"已切换至「{mode_name}」（已加载该模式专属保存参数）。")
+            self.log_queue.put(tr("log_mode_other", lang, mode=mode_label(mode_name, lang)))
         self.save_settings()
 
     def on_feel_change(self, attr: str, value: float):
@@ -4886,7 +5096,7 @@ class VibrationApp:
         apply_cfg["selected_mode"] = cur_mode
         self.shared.apply(apply_cfg)
         self.sync_ui_from_shared()
-        self.log_queue.put(f"「{cur_mode}」已恢复为原始默认参数。")
+        self.log_queue.put(tr("log_reset_feel", self._lang(), mode=mode_label(cur_mode, self._lang())))
         self.save_settings()
 
     def on_advanced_toggle(self):
@@ -4931,7 +5141,7 @@ class VibrationApp:
             self.mode_profiles[cur_mode].update(adv_reset)
         self.shared.apply(adv_reset)
         self.sync_ui_from_shared()
-        self.log_queue.put(f"「{cur_mode}」高级调音参数已恢复默认。")
+        self.log_queue.put(tr("log_reset_adv", self._lang(), mode=mode_label(cur_mode, self._lang())))
         self.save_settings()
 
     def start_calibration(self):
@@ -4946,10 +5156,11 @@ class VibrationApp:
 
         def worker():
             snap = self.shared.snapshot()
+            lang = snap.get("language", "zh")
             if not is_controller_connected(snap["controller_index"]):
-                self.log_queue.put(f"测试未执行: 手柄 {snap['controller_index'] + 1} 当前未连接。")
+                self.log_queue.put(tr("log_test_no_pad", lang, n=snap["controller_index"] + 1))
                 return
-            self.log_queue.put("开始测试震动（左低频 → 右高频 → 双马达齐震）...")
+            self.log_queue.put(tr("log_test_start", lang))
             steps = [(0.55, 0.0, 0.22), (0.0, 0.55, 0.22), (0.85, 0.85, 0.28)]
             for left_m, right_m, dur in steps:
                 if self.stop_event.is_set():
@@ -4963,7 +5174,7 @@ class VibrationApp:
                 self.shared.override_left = 0.0
                 self.shared.override_right = 0.0
                 self.shared.override_until = 0.0
-            self.log_queue.put("测试震动完成。")
+            self.log_queue.put(tr("log_test_done", lang))
 
         self.test_thread = threading.Thread(target=worker, daemon=True)
         self.test_thread.start()
@@ -4997,7 +5208,7 @@ class VibrationApp:
 
         self.disc_cluster.request_hud_show(target_x, target_y)
         self.master.withdraw()
-        self.log_queue.put("已进入透明悬浮律动模式（可自由拖动圆环，再次双击恢复主界面）。")
+        self.log_queue.put(tr("log_hud_enter", self._lang()))
 
     def exit_hud_mode(self):
         """再次双击悬浮圆环：平滑退出透明悬浮态并恢复完整主界面。"""
@@ -5020,7 +5231,7 @@ class VibrationApp:
         self.sync_ui_from_shared()
         self.disc_cluster.blit_current()
         self.vis_wake_event.set()
-        self.log_queue.put("已退出悬浮模式并恢复主界面。")
+        self.log_queue.put(tr("log_hud_exit", self._lang()))
 
     def open_advanced_dialog(self):
         if self.adv_dialog and self.adv_dialog.winfo_exists():
@@ -5070,7 +5281,7 @@ class VibrationApp:
                 self.log_history = self.log_history[-LOG_LINE_LIMIT:]
             if self.adv_dialog and self.adv_dialog.winfo_exists():
                 self.adv_dialog.append_line(line)
-            if "校准完成" in msg:
+            if "校准完成" in msg or "Calibration complete" in msg:
                 self._capture_active_profile()
                 self.schedule_save()
                 if self.adv_dialog and self.adv_dialog.winfo_exists():
@@ -5164,36 +5375,39 @@ class VibrationApp:
             self._seen_hotkey_seq = snap["hotkey_seq"]
             self.schedule_save()
 
+        lang = snap.get("language", "zh")
         if snap["hotkey_notice_at"] and (now - snap["hotkey_notice_at"]) < 2.8:
             if snap["hotkey_notice_enabled"]:
-                hint_state = ("✓ 已按 LB+RB 开启", GREEN_HI)
+                hint_state = (tr("hotkey_on", lang), GREEN_HI)
             else:
-                hint_state = ("⏸ 已按 LB+RB 关闭", AMBER)
+                hint_state = (tr("hotkey_off", lang), AMBER)
         else:
-            hint_state = ("LB+RB 快捷开关", TEXT_MUTED)
+            hint_state = (tr("hotkey_hint", lang), TEXT_MUTED)
         if hint_state != self._last_hotkey_hint_state:
             self._last_hotkey_hint_state = hint_state
             self.hotkey_hint.config(text=hint_state[0], fg=hint_state[1])
 
         pad_num = snap["controller_index"] + 1
         if stats["controller_connected"]:
-            self.pad_pill.update_pill(f"手柄 {pad_num}", GREEN_HI)
+            self.pad_pill.update_pill(tr("pad_connected", lang, n=pad_num), GREEN_HI)
         else:
-            self.pad_pill.update_pill(f"手柄 {pad_num} · 未连接", RED)
+            self.pad_pill.update_pill(tr("pad_disconnected", lang, n=pad_num), RED)
 
-        dev_name = stats["device_name"].replace(" [Loopback]", "").strip()
+        raw_dev = stats["device_name"].replace(" [Loopback]", "").strip()
+        dev_key = DEVICE_STATUS_KEYS.get(raw_dev)
+        dev_name = tr(dev_key, lang) if dev_key else raw_dev
         short_dev = dev_name if len(dev_name) <= 28 else dev_name[:27] + "…"
-        dev_ok = "未检测" not in dev_name and "重连" not in dev_name
+        dev_ok = raw_dev not in DEVICE_STATUS_KEYS
         self.audio_pill.update_pill(short_dev, CYAN_HI if dev_ok else AMBER)
 
         if snap["auto_calibrating"]:
             sec = max(1, int(math.ceil(stats["calibrating_left"])))
-            self.cal_btn.configure_btn(f"校准 {sec}s…", enabled=False)
+            self.cal_btn.configure_btn(tr("btn_calibrating", lang, sec=sec), enabled=False)
         else:
-            self.cal_btn.configure_btn("环境校准", enabled=True)
+            self.cal_btn.configure_btn(tr("btn_calibrate", lang), enabled=True)
 
         testing = self.test_thread is not None and self.test_thread.is_alive()
-        self.test_btn.configure_btn("测试中…" if testing else "测试震动", enabled=not testing)
+        self.test_btn.configure_btn(tr("btn_testing", lang) if testing else tr("btn_test", lang), enabled=not testing)
 
         if snap["selected_mode"] == "智能自动" and enabled:
             scene_to_card = {
